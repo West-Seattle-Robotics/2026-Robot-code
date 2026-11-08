@@ -23,17 +23,18 @@ public class MecanumDrive
      */
     public MecanumDrive (HardwareMap hardwareMap)
     {
-        /* Just in case
+
         frontLeft = hardwareMap.get(DcMotor.class, "FrontLeft");
         frontRight = hardwareMap.get(DcMotor.class, "FrontRight");
         backLeft = hardwareMap.get(DcMotor.class, "BackLeft");
         backRight = hardwareMap.get(DcMotor.class, "BackRight");
-         */
 
+        /*
         frontLeft = hardwareMap.get(DcMotor.class, DriveConstants.frontLeft);
         frontRight = hardwareMap.get(DcMotor.class, DriveConstants.frontRight);
         backLeft = hardwareMap.get(DcMotor.class, DriveConstants.backLeft);
         backRight = hardwareMap.get(DcMotor.class, DriveConstants.backRight);
+         */
 
         //Mirroring might be an issue, test with and without
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
