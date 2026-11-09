@@ -1,13 +1,16 @@
 package org.firstinspires.ftc.teamcode.drivebase;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
 public class MecanumDrive
 {
-    //TODO: reset yaw?
-
     //Motors
     private DcMotor frontLeft, frontRight, backLeft, backRight;
 
@@ -39,24 +42,17 @@ public class MecanumDrive
         //Mirroring might be an issue, test with and without
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
-/*
-        //TODO: try with and without encoder
-        frontLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        frontRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        backRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         //IMU stuff
         imu = hardwareMap.get(IMU.class, "imu");
         //Logo position, change as needed
-        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP;
+        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.LEFT;
         //USB position, change as needed
-        RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
+        RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.UP;
         //RevHubOrientation stuff
         RevHubOrientationOnRobot orientationOnRobot = new RevHubOrientationOnRobot(logoDirection, usbDirection);
         //Initialize IMU based on the revhub orientation
         imu.initialize(new IMU.Parameters(orientationOnRobot));
- */
 
     }
 
@@ -104,6 +100,7 @@ public class MecanumDrive
     }
 
     /**
+     * DOES NOT WORK
      * Drive the robot based on the field instead of the robot
      * @param leftX left joystick x-axis value, strafing
      * @param leftY left joystick y-axis value, forward/backward
@@ -113,6 +110,14 @@ public class MecanumDrive
     {
         double newLeftX, newLeftY;
 
-        //use corrected values to drive
+        double theta = Math.atan2(leftY, leftX);
+        double r = Math.hypot(leftX, leftY);
+
+        theta = AngleUnit.normalizeRadians(theta - imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+
+        newLeftY = r * Math.sin(theta);
+        newLeftX = r * Math.cos(theta);
+
+        drive(newLeftX, newLeftY, rightX);
     }
 }
