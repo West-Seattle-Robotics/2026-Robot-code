@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gam
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.collector.collector;
 import org.firstinspires.ftc.teamcode.drivebase.MecanumDrive;
@@ -29,7 +30,7 @@ public class MecanumMain extends OpMode
     @Override
     public void loop()
     {
-        mecDrive.drive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
+        mecDrive.fieldDrive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         if (gamepad1.circle) {
             collector.intake();
@@ -37,23 +38,10 @@ public class MecanumMain extends OpMode
             collector.stop();
         }
 
-        if (gamepad1.cross) {
-            collector.expel();
+        if (gamepad1.square) {
+            collector.reverseIntake();
         } else {
             collector.stop();
-        }
-
-        if (gamepad1.left_trigger_pressed) {
-            shooter.index();
-        } else {
-            shooter.indexStop();
-        }
-
-        //left_bumper or leftBumperWasPressed - moves in bursts(?)
-        if (gamepad1.left_bumper) {
-            shooter.indexReverse();
-        } else {
-            shooter.indexStop();
         }
 
         if (gamepad1.right_trigger_pressed) {
@@ -61,5 +49,7 @@ public class MecanumMain extends OpMode
         } else {
             shooter.shootStop();
         }
+
+
     }
 }

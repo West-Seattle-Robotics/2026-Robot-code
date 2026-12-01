@@ -22,7 +22,6 @@ public class shooter {
         constants = new shooterConstants();
 
         flywheel = hardwareMap.get(DcMotor.class, constants.flywheelID);
-        indexer = hardwareMap.get(CRServo.class, constants.indexer);
     }
 
     /** Indexes balls in*/

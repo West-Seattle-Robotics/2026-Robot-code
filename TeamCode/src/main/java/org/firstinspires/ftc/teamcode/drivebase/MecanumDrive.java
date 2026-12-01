@@ -18,11 +18,8 @@ public class MecanumDrive
 
     /**
      * Maps motors
-     *
-     * NOTE:
-     * Reverses left motors(?)
-     * Constructor or init?
-     * Add encoders?
+     * IMU initialization
+     * Reverses left motors
      */
     public MecanumDrive (HardwareMap hardwareMap)
     {
@@ -32,6 +29,7 @@ public class MecanumDrive
         backLeft = hardwareMap.get(DcMotor.class, "BackLeft");
         backRight = hardwareMap.get(DcMotor.class, "BackRight");
 
+        //TODO: figure out the issue with DriveConstants
         /*
         frontLeft = hardwareMap.get(DcMotor.class, DriveConstants.frontLeft);
         frontRight = hardwareMap.get(DcMotor.class, DriveConstants.frontRight);
@@ -39,7 +37,7 @@ public class MecanumDrive
         backRight = hardwareMap.get(DcMotor.class, DriveConstants.backRight);
          */
 
-        //Mirroring might be an issue, test with and without
+        //Mirroring might be an issue
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
 
@@ -78,9 +76,6 @@ public class MecanumDrive
         /*
         - ratioMaintainer maintains the power ratio between motors if power exceeds 1.0 or -1.0
         - prevents greater values from getting clamped(I think)
-
-        TODO: Find out if it actually has a cap at 1.0 or -1.0
-        I'm pretty sure the value gets clipped if > abs.1
          */
         double ratioMaintainer = 1.0;
         ratioMaintainer = Math.max(ratioMaintainer, Math.abs(frontLeftPower));
@@ -106,18 +101,30 @@ public class MecanumDrive
      * @param leftY left joystick y-axis value, forward/backward
      * @param rightX right joystick x-axis value, rotation
      */
-    public void fieldDrive (double leftX, double leftY, double rightX)
+    public void fieldDrive(double leftX, double leftY, double rightX)
     {
-        double newLeftX, newLeftY;
+        //converts to radians?
+        double heading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
 
-        double theta = Math.atan2(leftY, leftX);
-        double r = Math.hypot(leftX, leftY);
-
-        theta = AngleUnit.normalizeRadians(theta - imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-
-        newLeftY = r * Math.sin(theta);
-        newLeftX = r * Math.cos(theta);
+        //rotate hopefully
+        double newLeftX = leftX * Math.cos(heading) + leftY * Math.sin(heading);
+        double newLeftY = -leftX * Math.sin(heading) + leftY * Math.cos(heading);
 
         drive(newLeftX, newLeftY, rightX);
     }
+/*
+    public void fieldDrive(double leftX, double leftY, double rightX)
+    {
+        double theta = Math.atan2(leftY, leftX);
+        double r = Math.hypot(leftX, leftY);
+
+        //get current angle, then rotate theta based on where robot is facing
+        theta = AngleUnit.normalizeRadians(theta - imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+
+        double newLeftY = r * Math.sin(theta);
+        double newLeftX = r * Math.cos(theta);
+        drive(newLeftX, newLeftY, rightX);
+    }
+
+ */
 }
