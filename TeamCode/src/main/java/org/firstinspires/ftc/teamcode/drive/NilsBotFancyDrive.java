@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.drive;
 
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PIDCoefficients;
 
 public class NilsBotFancyDrive {
     //motors and such
@@ -10,6 +12,7 @@ public class NilsBotFancyDrive {
     private DcMotorEx frontRightDrive;
     private DcMotorEx backLeftDrive;
     private DcMotorEx backRightDrive;
+    private PIDCoefficients pid = new PIDCoefficients(NilsBotConstants.Kp, NilsBotConstants.Ki, NilsBotConstants.Kd);
 
     //map hardware and such blup
     //blup blup
@@ -18,13 +21,14 @@ public class NilsBotFancyDrive {
         backRightDrive = hardwareMap.get(DcMotorEx.class, NilsBotConstants.backRightDriveConstant);
         frontRightDrive = hardwareMap.get(DcMotorEx.class, NilsBotConstants.frontRightDriveConstant);
         backLeftDrive = hardwareMap.get(DcMotorEx.class, NilsBotConstants.backLeftDriveConstant);
-    }
-    public double ConstantRule(Double a){
-        a = 0.0;
-        return a;
+        frontLeftDrive.setPIDCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pid);
+        backRightDrive.setPIDCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pid);
+        frontRightDrive.setPIDCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pid);
+        backLeftDrive.setPIDCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pid);
     }
 
-    // Proportional Integral Derivative
+    // Proportional check Integral false Derivative false DEPRECATED
+    /*
     public double PID(double speed, DcMotorEx motor){
         //Proportional
         Double Kp = NilsBotConstants.Kp;
@@ -42,6 +46,7 @@ public class NilsBotFancyDrive {
         Double derivative = Kd * dih;
         return proportional + integral + derivative;
     }
+    */
     //ALL DIRECTIONAL DRIVE RAHHHH
     public void drive (double motorX, double motorY){
             double powerX = motorX;
@@ -68,14 +73,16 @@ public class NilsBotFancyDrive {
                 finalY *= powerX;
                 finalX *= powerX;
             }
-            frontLeftDrive.setPower(finalX - PID(finalX, frontLeftDrive));
-            backRightDrive.setPower(finalX - PID(finalX, backRightDrive));
-            frontRightDrive.setPower(finalY - PID(finalY, frontRightDrive));
-            backLeftDrive.setPower(finalY - PID(finalY, backLeftDrive));
+
+            frontLeftDrive.setPower(finalX);
+            backRightDrive.setPower(finalX);
+            frontRightDrive.setPower(finalY);
+            backLeftDrive.setPower(finalY);
     }
 
     //this one rotates
     public void rotate (Double direction){
+        //Power
         frontLeftDrive.setPower(direction);
         backRightDrive.setPower(-direction);
         frontRightDrive.setPower(-direction);
