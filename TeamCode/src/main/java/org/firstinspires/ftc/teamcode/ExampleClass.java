@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 //first opmode
-@TeleOp(name="My First OpMode", group="Iterative Opmode")
+//@TeleOp(name="My First OpMode", group="Iterative Opmode")
 public class ExampleClass extends OpMode {
 
     // Declare your robot's physical pats here
