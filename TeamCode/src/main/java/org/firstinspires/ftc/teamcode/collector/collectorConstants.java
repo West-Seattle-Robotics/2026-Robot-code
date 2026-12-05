@@ -7,7 +7,9 @@ public class  collectorConstants {
     public String overheadID = "Overhead";
 
     //Overhead speed
-    public double overheadSpeed = 1;
+    public double overheadSpeed = 0.4;
 
+    public double TICKS_PER_REV = 1425.1;
 
+    public double targetRadians = Math.PI / 2;
 }

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion;
 import org.firstinspires.ftc.teamcode.collector.collector;
 import org.firstinspires.ftc.teamcode.drivebase.MecanumDrive;
 import org.firstinspires.ftc.teamcode.shooter.shooter;
@@ -50,6 +51,18 @@ public class MecanumMain extends OpMode
             shooter.shootStop();
         }
 
+        if (gamepad1.leftBumperWasPressed()) {
+            shooter.index();
+        }
+        else {
+            shooter.indexStop();
+        }
 
+        if (gamepad1.leftTriggerWasPressed()) {
+            shooter.indexReverse();
+        }
+        else {
+            shooter.indexStop();
+        }
     }
 }
