@@ -10,8 +10,8 @@ public class shooterConstants {
     public String indexerID = "IndexerID";
 
     // Flywheel Speed
-    public double flywheelSpeed = 1.0;
+    public double flywheelSpeed = 0.9;
 
     // Servo direction
-    public double indexerPower = -1;
+    public double indexerPower = -0.20;
 }

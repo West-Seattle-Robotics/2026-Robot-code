@@ -51,17 +51,11 @@ public class MecanumMain extends OpMode
             shooter.shootStop();
         }
 
-        if (gamepad1.leftBumperWasPressed()) {
+        if (gamepad1.left_trigger_pressed) {
             shooter.index();
         }
-        else {
-            shooter.indexStop();
-        }
 
-        if (gamepad1.leftTriggerWasPressed()) {
-            shooter.indexReverse();
-        }
-        else {
+        if (gamepad1.left_bumper) {
             shooter.indexStop();
         }
     }
